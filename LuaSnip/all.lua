@@ -25,8 +25,6 @@ return {
     })
   ),
 
-  s({ trig = "@a", snippetType = "autosnippet" }, { t("\\alpha") }),
-
   s({ trig = "eq", dscr = "A LaTeX equation environment" }, {
     t({ -- using a table of strings for multiline text
       "\\begin{equation}",
@@ -40,63 +38,6 @@ return {
   }),
 
   s({ trig = "tt", dscr = "Expands 'tt' into '\texttt{}'" }, fmta("\\texttt{<>}", { i(1) })),
-  -- \frac
-
-  s(
-    {
-      trig = "ff",
-      dscr = "Expands 'ff' into '\frac{}{}' aber nur in Mathe",
-      snippetType = "autosnippet",
-      condition = helpers.tex_utils.in_mathzone,
-    },
-    fmta("\\frac{<>}{<>}", {
-      i(1),
-      i(2),
-    }
-)
-  ),
-
-  -- Root
-  s(
-    {
-      trig = "sq",
-      dscr = "Expand 'sq' into '\\sqrt{}' in math mode",
-      snippetType = "autosnippet",
-      condition = helpers.tex_utils.in_mathzone,
-      wordTrig = false,
-      regTrig = false,
-    },
-    fmta("\\sqrt{<>}", {
-      i(1),
-    }, { deilimiters = "<>" })
-  ),
-
-  -- A subscript snippet
-  s(
-    {
-      trig = "([%a%)%]%}])_",
-      condition = helpers.tex_utils.in_mathzone,
-      regTrig = true,
-      wordTrig = false,
-      snippetType = "autosnippet",
-    },
-    fmta("<>_{<>}", {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-      i(1),
-    })
-  ),
-
-  s(
-    { trig = "([%a%)%]%}])00", regTrig = true, wordTrig = false, snippetType = "autosnippet" },
-    fmta("<>_{<>}", {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-      t("0"),
-    })
-  ),
 
   s({ trig = "h1", dscr = "Top-level section", condition = line_begin }, fmta([[\section{<>}]], { i(1) })),
   s({ trig = "h2", dscr = "Top-level section", condition = line_begin }, fmta([[\subsection{<>}]], { i(1) })),
