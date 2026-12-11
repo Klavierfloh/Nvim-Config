@@ -6,24 +6,6 @@ local line_begin = require("luasnip.extras.expand_conditions").line_begin
 return {
 
   --s({ "mk" }, fmta("$<>$", { i(1) }, { delimiters = "<>" })),
-  s(
-    { trig = "([^%a])mk", snippetType = "autosnippet", wordTrig = false, regTrig = true },
-    fmta("<>$<>$", {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-      d(1, get_visual),
-    })
-  ),
-  s(
-    { trig = "mk", condition = line_begin, wordTrig = false, regTrig = true, snippetType = "autosnippet" },
-    fmta("<>$<>$", {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-      d(1, get_visual),
-    })
-  ),
 
   s({ trig = "eq", dscr = "A LaTeX equation environment" }, {
     t({ -- using a table of strings for multiline text
