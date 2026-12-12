@@ -39,8 +39,5 @@ vim.cmd([[smap <silent><expr> <S-Tab> luasnip#jumpable(-1) ? '<Plug>luasnip-jump
 vim.cmd([[imap <silent><expr> <C-f> luasnip#choice_active() ? '<Plug>luasnip-next-choice' : '<C-f>']])
 vim.cmd([[smap <silent><expr> <C-f> luasnip#choice_active() ? '<Plug>luasnip-next-choice' : '<C-f>']])
 
--- Load all snippets from the nvim/LuaSnip directory at startup
-require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/LuaSnip/" })
-
--- Lazy-load snippets, i.e. only load when required, e.g. for a given filetype
-require("luasnip.loaders.from_lua").lazy_load({ paths = "~/.config/nvim/LuaSnip/" })
+local snippet_path = vim.fn.stdpath("config") .. "/LuaSnip"
+require("luasnip.loaders.from_lua").lazy_load({ paths = { snippet_path } })
