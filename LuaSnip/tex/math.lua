@@ -3,7 +3,42 @@ local get_visual = helpers.get_visual
 
 local line_begin = require("luasnip.extras.expand_conditions").line_begin
 
+-- two functions for generation of tables, stolen from
+-- https://github.com/L3MON4D3/LuaSnip/wiki/Cool-Snippets
+table_node = function(args)
+  local tabs = {}
+  local count
+  table = args[1][1]:gsub("%s", ""):gsub("|", "")
+  count = table:len()
+  for j = 1, count do
+    local iNode
+    iNode = i(j)
+    tabs[2 * j - 1] = iNode
+    if j ~= count then
+      tabs[2 * j] = t(" & ")
+    end
+  end
+  return sn(nil, tabs)
+end
+rec_table = function()
+  return sn(nil, {
+    c(1, {
+      t({ "" }),
+      sn(nil, { t({ "\\\\", "" }), d(1, table_node, { ai[1] }), d(2, rec_table, { ai[1] }) }),
+    }),
+  })
+end
+
 return {
+  s("table", {
+    t("\\begin{tabular}{"),
+    i(1, "0"),
+    t({ "}", "" }),
+    d(2, table_node, { 1 }, {}),
+    d(3, rec_table, { 1 }),
+    t({ "", "\\end{tabular}" }),
+  }),
+
   -- hoch beliebig
   s(
     {
@@ -65,6 +100,25 @@ return {
       i(1),
       i(2),
     })
+  ),
+
+  s(
+    {
+      trig = "([%w]+)/",
+      dscr = "Frac with one argument filled in",
+      snippetType = "autosnippet",
+      condition = helpers.tex_utils.in_mathzone,
+      regTrig = true,
+      wordTrig = false,
+    },
+    fmta("\\frac{<>}{<>}", { f(function(_, snip)
+      return snip.captures[1]
+    end), i(1) })
+  ),
+
+  s(
+    { trig = "//", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\frac{<>}{<>}", { i(1), i(2) })
   ),
   -- subscript 0
   s(
@@ -448,4 +502,58 @@ return {
   s({ trig = "ZZ", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{Z}") }),
   s({ trig = "NN", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{N}") }),
   s({ trig = "QQ", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{Q}") }),
+
+  s(
+    { trig = "part", name = "d/dx", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\frac{\\partial <>}{\\partial <>}", { i(1), i(2) })
+  ),
+  s(
+    { trig = "ddx", name = "d/dx", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\frac{\\mathrm{d <>}}{\\mathrm{ <>}}", { i(1), i(2) })
+  ),
+
+  s({ trig = "lr", condition = helpers.tex_utils.in_mathzone }, fmta("\\left(<>\\right)", { i(1) })),
+  s(
+    { trig = "lr(", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\left(<>\\right)", { i(1) })
+  ),
+  s(
+    { trig = "lr|", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\left|<>\\right|", { i(1) })
+  ),
+  s(
+    { trig = "lr{", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\left\\{<>\\right\\}", { i(1) })
+  ),
+  s(
+    { trig = "lr[", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\left[<>\\right]", { i(1) })
+  ),
+  s(
+    { trig = "lra", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmt("\\left<{}\\right>", { i(1) })
+  ),
+  s(
+    { trig = "lrb", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
+    fmta("\\left\\{<>\\right\\}", { i(1) })
+  ),
+
+  s({ trig = '""', snippetType = "autosnippet" }, fmta("\\text{<>}", { i(1) })),
+
+  s(
+    { trig = "([%s][%a])", dscr = "seingleLetter to MathMode", regTrig = true, wordTrig = false },
+    fmta("$<>$ ", {
+
+      f(function(_, snip)
+        return snip.captures[1]
+      end),
+    })
+  ),
+
+  s(
+    { trig = "([%a])", condition = line_begin, regTrig = true, wordTrig = false },
+    fmta("$<>$ ", { f(function(_, snip)
+      return snip.captures[1]
+    end) })
+  ),
 }
