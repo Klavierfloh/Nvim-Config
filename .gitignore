@@ -7,3 +7,4 @@ foo.*
 *.log
 data
 test.tex
+lazy-lock.json
