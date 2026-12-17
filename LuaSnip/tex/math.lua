@@ -42,7 +42,7 @@ return {
   -- hoch beliebig
   s(
     {
-      trig = "rd",
+      trig = "po",
       snippetType = "autosnippet",
       condition = helpers.tex_utils.in_mathzone,
       wordTrig = false,
@@ -59,7 +59,7 @@ return {
   -- hoch 2
   s(
     {
-      trig = "sr",
+      trig = "pz",
       snippetType = "autosnippet",
       condition = helpers.tex_utils.in_mathzone,
       wordTrig = false,
@@ -226,7 +226,7 @@ return {
     })
   ),
 
-  -- linear Algebra
+  -- lineare Algebra
   s(
     { trig = "([^\\])det", condition = helpers.tex_utils.in_mathzone, snippetType = "autosnippet", regTrig = true }, -- Context table, which controls snippet expansion
     fmta("<>\\det", {
@@ -458,11 +458,11 @@ return {
 
   s(
     { trig = "<->", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
-    { t("\\leftrightarrow") }
+    { t("\\Leftrightarrow") }
   ),
   s({ trig = "->", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\to") }),
   s({ trig = "!>", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mapsto") }),
-  s({ trig = "=>", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\implies") }),
+  s({ trig = "=>", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\Rightarrow") }),
   s({ trig = "=<", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\impliedby") }),
 
   s({ trig = "and", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\cap") }),
@@ -502,6 +502,8 @@ return {
   s({ trig = "ZZ", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{Z}") }),
   s({ trig = "NN", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{N}") }),
   s({ trig = "QQ", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{Q}") }),
+  s({ trig = "KK", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{K}") }),
+  s({ trig = "BB", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone }, { t("\\mathbb{B}") }),
 
   s(
     { trig = "part", name = "d/dx", snippetType = "autosnippet", condition = helpers.tex_utils.in_mathzone },
