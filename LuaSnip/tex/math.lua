@@ -558,4 +558,17 @@ return {
       return snip.captures[1]
     end) })
   ),
+  -- Beim Tippen von '(' direkt '()' einfügen; mit <Tab> dahinter springen
+  vim.keymap.set("i", "(", function()
+    vim.snippet.expand("(${1})${0}")
+  end, { desc = "Klammerpaar mit Tab-Sprung heraus" }),
+
+  -- Mit <Tab> zum nächsten Snippet-Platzhalter springen, sonst normales Tab
+  vim.keymap.set({ "i", "s" }, "<Tab>", function()
+    if vim.snippet.active({ direction = 1 }) then
+      return "<Cmd>lua vim.snippet.jump(1)<CR>"
+    else
+      return "<Tab>"
+    end
+  end, { expr = true, silent = true, desc = "Snippet vorwärts oder Tab" }),
 }
