@@ -556,4 +556,23 @@ return {
       return snip.captures[1]
     end) })
   ),
+  s(
+    { trig = "%t", condition = line_begin, regTrig = true, wordTrig = false },
+    fmta("<>\\\\ ", { f(function(_, snip)
+      return snip.captures[1]
+    end) })
+  ),
+
+  s(
+    {
+      trig = [[\v\\@<!(sin|cos|tan|arcos|arcin)]],
+      trigEngine = "vim",
+      snippetType = "autosnippet",
+      regTrig = true,
+      wordTrig = false,
+    },
+    fmta("\\<>", { f(function(_, snip)
+      return snip.captures[1]
+    end) })
+  ),
 }
